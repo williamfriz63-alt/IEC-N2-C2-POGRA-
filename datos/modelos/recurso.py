@@ -1,18 +1,16 @@
-from datos.conexion import base_datos
-from peewee import Model, AutoField, CharField, ForeignKeyField
+from peewee import AutoField, CharField, ForeignKeyField
+
+from datos.modelos.models import BaseModel
 from datos.modelos.noticia import Noticia
 
-database = base_datos()
-
-class BaseModel(Model):
-    class Meta:
-        database = database
 
 class Recurso(BaseModel):
     id_recurso = AutoField()
-    url = CharField(max_length=255)
+    url = CharField(max_length=500)
     tipo = CharField(max_length=50)
-    noticia = ForeignKeyField(Noticia, index=True)
+    noticia = ForeignKeyField(
+        Noticia, column_name='id_noticia',
+        backref='recursos', on_delete='CASCADE')
 
     class Meta:
-        table_name = 'recursos'
+        table_name = 'recurso'

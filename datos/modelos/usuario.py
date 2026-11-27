@@ -1,17 +1,14 @@
-from datos.conexion import base_datos
-from peewee import Model, AutoField, CharField
+from peewee import AutoField, CharField, BooleanField
 
-database = base_datos()
+from datos.modelos.models import BaseModel
 
-class BaseModel(Model):
-    class Meta:
-        database = database
 
 class Usuario(BaseModel):
     id_usuario = AutoField()
     nombre = CharField(max_length=100)
-    email = CharField(max_length=100, unique=True)
-    contrasena = CharField(max_length=255)
+    email = CharField(max_length=150, unique=True)
+    contrasena = CharField(max_length=255)  # hash bcrypt, nunca texto plano
+    habilitado = BooleanField(default=True)
 
     class Meta:
-        table_name = 'usuarios'
+        table_name = 'usuario'

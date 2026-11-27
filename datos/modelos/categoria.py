@@ -1,11 +1,7 @@
-from datos.conexion import base_datos
-from peewee import Model, AutoField, CharField, TextField
+from peewee import AutoField, CharField, TextField
 
-database = base_datos()
+from datos.modelos.models import BaseModel
 
-class BaseModel(Model):
-    class Meta:
-        database = database
 
 class Categoria(BaseModel):
     id_categoria = AutoField()
@@ -13,5 +9,6 @@ class Categoria(BaseModel):
     descripcion = TextField(null=True)
 
     class Meta:
-        table_name = 'categorias'
+        table_name = 'categoria'
+
         

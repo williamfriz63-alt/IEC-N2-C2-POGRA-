@@ -1,18 +1,16 @@
-from datos.conexion import base_datos
-from peewee import Model, AutoField, DateField, IntegerField, SQL
-# Opcional: puedes relacionarlo con Usuario si tienes la clase creada
-database = base_datos()
-defecto = "DEFAULT 1"
+from datetime import date
 
-class BaseModel(Model):
-    class Meta:
-        database = database
+from peewee import DateField, ForeignKeyField
+
+from datos.modelos.models import BaseModel
+from datos.modelos.usuario import Usuario
+
 
 class Lector(BaseModel):
-    id_lector = AutoField()
-    usuario = IntegerField(index=True)
-    fecha_registro = DateField(null=True)
-    habilitado = IntegerField(constraints=[SQL(defecto)])
+    usuario = ForeignKeyField(
+        Usuario, column_name='id_usuario', primary_key=True,
+        backref='lector_perfil', on_delete='CASCADE')
+    fecha_registro = DateField(default=date.today)
 
     class Meta:
-        table_name = 'lectores'
+        table_name = 'lector'

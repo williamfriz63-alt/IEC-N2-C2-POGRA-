@@ -1,3 +1,5 @@
+USE plataforma_de_noticias;
+
 INSERT INTO periodista (id_usuario, especialidad, rut) VALUES
 (
     (SELECT id_usuario FROM usuario WHERE email = 'cmendoza@noticias.cl'),

@@ -145,3 +145,12 @@ def validar_url(url):
     if isinstance(url, str) and re.match(patron_url, url.strip()):
         return url.strip(), 'URL válida'
     return '', 'URL inválida, debe comenzar con http:// o https://'
+
+def validar_confirmacion(valor):
+    """Valida respuestas Si/No. Retorna True, False o None si no corresponde."""
+    respuesta = valor.strip().lower() if isinstance(valor, str) else ''
+    if respuesta in ('s', 'si', 'sí'):
+        return True
+    if respuesta in ('n', 'no'):
+        return False
+    return None

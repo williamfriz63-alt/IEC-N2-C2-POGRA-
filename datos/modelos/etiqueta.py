@@ -1,15 +1,11 @@
-from datos.conexion import base_datos
-from peewee import Model, AutoField, CharField
+from peewee import AutoField, CharField
 
-database = base_datos()
+from datos.modelos.models import BaseModel
 
-class BaseModel(Model):
-    class Meta:
-        database = database
 
 class Etiqueta(BaseModel):
     id_etiqueta = AutoField()
     nombre = CharField(max_length=50)
 
     class Meta:
-        table_name = 'etiquetas'
+        table_name = 'etiqueta'
